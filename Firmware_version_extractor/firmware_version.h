@@ -1,0 +1,11 @@
+#ifndef FIRMWARE_VERSION_H
+#define FIRMWARE_VERSION_H
+
+#define FW_MAJOR_VERSION 2
+#define FW_MINOR_VERSION 5
+#define FW_PATCH_VERSION 1
+
+#define BUFFER_SIZE 256
+#define MAX_RETRIES 3
+
+#endif
