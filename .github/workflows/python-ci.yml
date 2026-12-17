@@ -32,7 +32,7 @@ jobs:
         run: |
           echo "" >> build_summary.txt
           echo "--- Firmware Version ---" >> build_summary.txt
-          python version_extractor/extract_version.py version_extractor/version.h >> build_summary.txt
+          python Firmware_version_extractor/version_extractor.py Firmware_version_extractor/firmware_version.h >> build_summary.txt
 
       - name: Upload summary report artifact
         uses: actions/upload-artifact@v4
