@@ -29,7 +29,7 @@ def parse_build_log(log_path, report_path):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        print("Usage: python parse.py <log_path> <report_path>")
+        print("Usage: python parselog.py <log_path> <report_path>")
         sys.exit(1)
 
     error_count, warning_count = parse_build_log(sys.argv[1], sys.argv[2])
