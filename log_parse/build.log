@@ -1,0 +1,4 @@
+src/main.c:12:5: error: 'GPIOA' undeclared
+src/main.c:12:5: error: 'GPIOA' undeclared
+src/uart.c:44:9: warning: unused variable 'temp'
+src/can.c:91:3: error: expected ';' before '}' token

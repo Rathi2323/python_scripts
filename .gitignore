@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venc/
+
+*.log
+#sample log
+!build.log 
+
+build_summary.txt
