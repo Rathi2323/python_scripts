@@ -34,6 +34,12 @@ jobs:
           echo "--- Firmware Version ---" >> build_summary.txt
           python Firmware_version_extractor/version_extractor.py Firmware_version_extractor/firmware_version.h >> build_summary.txt
 
+      - name: Memory Usage Check
+        run: | 
+          echo "" >> build_summary.txt
+          echo "---Memory Usage---" >> build_summary.txt
+          python map_memory_checker/check_map.py map_memory_checker/sample_firmware.map >> build_summary.txt
+
       - name: Upload summary report artifact
         uses: actions/upload-artifact@v4
         with:
