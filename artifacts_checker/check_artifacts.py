@@ -1,31 +1,37 @@
 import os
 import sys
 
-def check_artifacts(filepath):
-    if not os.path.exists(filepath):
-        print(f"FAIL: Missing file -> {filepath}")
+def check_artifacts(build_dir):
+    if not os.path.isdir(build_dir):
+        print(f"FAIL: Missing folder -> {build_dir}")
         return False
-    
-    size = os.path.getsize(filepath)
-    if size==0:
-        print(f"FAIL: Empty file(0 bytes) -> {filepath}")
+    all_passed = True
+    found_any = False
+    for filename in os.listdir(build_dir):
+        if filename.endswith(expected_extensions):
+            file = os.path.join(build_dir, filename)
+            found_any = True
+            
+            size = os.path.getsize(file)
+            if size==0:
+                print(f"FAIL: Empty file(0 bytes) -> {file}")
+                all_passed = False
+            else:
+                print(f"PASS: {file} ({size} bytes)")  
+    if not found_any:
+        print(f"FAIL: No artifact files found in {build_dir}")
         return False
-    
-    print(f"PASS: {filepath} ({size} bytes)")
-    return True
+    else:             
+        return all_passed
 
-if len(sys.argv) <= 1:
-    print("Usage: python check_artifacts.py <file1> <file2> ...")
+if len(sys.argv) != 2:
+    print("Usage: python check_artifacts.py <build_dir>")
     sys.exit(1)
     
-expected_files = sys.argv[1:]
-all_passed = True
+build_dir = sys.argv[1]
+expected_extensions = (".elf",".hex",".bin",".map")
 
-for filepath in expected_files:
-    if not check_artifacts(filepath):
-        all_passed = False
-
-if not all_passed:
+if not check_artifacts(build_dir):
     print("Artifact verification Failed.")
     sys.exit(1)
     
