@@ -26,6 +26,7 @@ all:
 	mkdir -p $(OUT)
 	arm-none-eabi-gcc $(CFLAGS) $(ARMFLAGS) $(SRC) src/main.c src/startup.c -T linker/stm32.ld -nostdlib -Wl,-Map=$(OUT)/firmware.map -o $(OUT)/firmware.elf -lgcc
 	arm-none-eabi-objcopy -O binary $(OUT)/firmware.elf $(OUT)/firmware.bin
+	arm-none-eabi-objcopy -O ihex $(OUT)/firmware.elf $(OUT)/firmware.hex
 
 test:
 	mkdir -p $(OUT)

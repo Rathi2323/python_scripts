@@ -34,7 +34,7 @@ jobs:
         run: |
           python ../log_parse/parselog.py $OUT/build.log $OUT/build_summary.txt
           echo "--- Artifacts ---" >> $OUT/build_summary.txt
-          python ../artifacts_checker/check_artifacts.py $OUT/firmware.elf $OUT/firmware.bin $OUT/firmware.map | tee -a $OUT/build_summary.txt
+          python ../artifacts_checker/check_artifacts.py $OUT | tee -a $OUT/build_summary.txt
           python ../Firmware_version_extractor/version_extractor.py include/firmware_version.h | tee -a $OUT/build_summary.txt
           python ../map_memory_checker/check_map.py $OUT/firmware.map | tee -a $OUT/build_summary.txt
       - name: Package
