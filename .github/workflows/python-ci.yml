@@ -40,6 +40,12 @@ jobs:
           echo "---Memory Usage---" >> build_summary.txt
           python map_memory_checker/check_map.py map_memory_checker/sample_firmware.map >> build_summary.txt
 
+      - name: Artifacts Checker
+        run: |
+          echo "" | tee -a build_summary.txt
+          echo "___Checking Artifacts___" | tee -a build_summary.txt
+          python artifacts_checker/check_artifacts.py artifacts_checker/sample_build | tee -a build_summary.txt
+
       - name: Upload summary report artifact
         uses: actions/upload-artifact@v4
         with:

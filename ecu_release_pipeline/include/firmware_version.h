@@ -1,0 +1,6 @@
+#ifndef FIRMWARE_VERSION_H
+#define FIRMWARE_VERSION_H
+#define FW_MAJOR_VERSION 1
+#define FW_MINOR_VERSION 0
+#define FW_PATCH_VERSION 0
+#endif

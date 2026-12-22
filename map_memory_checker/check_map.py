@@ -19,7 +19,7 @@ with open(input_file, "r") as map_file:
             region_name = parts[0]
             length = parts[2]
             memory[region_name] = int(length,16)
-        elif len(parts)>=3 and parts[0] in sections:
+        elif line.startswith(".") and len(parts)>=3 and parts[0] in sections:
             section_name = parts[0]
             length = parts[2]
             section_sizes[section_name] = int(length,16)
