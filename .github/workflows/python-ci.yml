@@ -41,6 +41,7 @@ jobs:
           python map_memory_checker/check_map.py map_memory_checker/sample_firmware.map >> build_summary.txt
 
       - name: Artifacts Checker
+        shell: bash
         run: |
           echo "" | tee -a build_summary.txt
           echo "___Checking Artifacts___" | tee -a build_summary.txt
